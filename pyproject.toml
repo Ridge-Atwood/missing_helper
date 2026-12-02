@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "missing-helper"
+version = "0.1.0"
+description = "Transparent missing-data evaluation and imputation for pandas DataFrames"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ridge Atwood" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.4.6",
+    "pandas>=3.1.0",
+    "scikit-learn>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel>=7.4.0",
+    "kagglehub>=1.0.3",
+    "pytest>=8.0",
+]
+benchmark = [
+    "ucimlrepo>=0.0.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["missing_helper"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+    "missing_helper/**",
+    "benchmark_datasets.py",
+    "similar_packages.md",
+]
