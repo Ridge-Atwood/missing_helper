@@ -1,4 +1,3 @@
-summmarize_missingness should also just return as a dataframe
 # missing-helper
 
 `missing-helper` is a Python package for inspecting missing values, comparing
